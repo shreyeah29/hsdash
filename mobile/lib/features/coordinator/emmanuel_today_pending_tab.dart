@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:hsdash_mobile/core/task_utils.dart';
 import 'package:hsdash_mobile/config/app_legal.dart';
+import 'package:hsdash_mobile/widgets/delete_account_sheet.dart';
 import 'package:hsdash_mobile/features/auth/auth_controller.dart';
 import 'package:hsdash_mobile/features/attendance/attendance_providers.dart';
 import 'package:hsdash_mobile/features/coordinator/coordinator_providers.dart';
@@ -75,9 +76,13 @@ class EmmanuelTodayPendingTab extends ConsumerWidget {
                     ),
                     onSelected: (value) async {
                       if (value == 'privacy') {
-                        await AppLegal.openPrivacyPolicy();
+                        await AppLegal.openPrivacyPolicy(context);
                       } else if (value == 'terms') {
-                        await AppLegal.openTermsOfUse();
+                        await AppLegal.openTermsOfUse(context);
+                      } else if (value == 'support') {
+                        await AppLegal.openSupport(context);
+                      } else if (value == 'delete') {
+                        await openDeleteAccount(context, ref);
                       } else if (value == 'logout') {
                         ref.read(authControllerProvider.notifier).logout();
                       }
@@ -102,6 +107,28 @@ class EmmanuelTodayPendingTab extends ConsumerWidget {
                             const Icon(Icons.description_outlined, size: 20, color: LaxmanPalette.black),
                             const SizedBox(width: 12),
                             Text('Terms of Use', style: LaxmanType.body('', size: 14)),
+                          ],
+                        ),
+                      ),
+                      PopupMenuItem<String>(
+                        value: 'support',
+                        height: 48,
+                        child: Row(
+                          children: [
+                            Icon(Icons.help_outline_rounded, size: 20, color: LaxmanPalette.black),
+                            const SizedBox(width: 12),
+                            Text('Help & Support', style: LaxmanType.body('', size: 14)),
+                          ],
+                        ),
+                      ),
+                      PopupMenuItem<String>(
+                        value: 'delete',
+                        height: 48,
+                        child: Row(
+                          children: [
+                            Icon(Icons.person_remove_outlined, size: 20, color: Colors.red.shade400),
+                            const SizedBox(width: 12),
+                            Text('Delete account', style: LaxmanType.body('', size: 14)),
                           ],
                         ),
                       ),

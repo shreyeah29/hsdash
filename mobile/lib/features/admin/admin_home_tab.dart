@@ -15,6 +15,7 @@ import 'package:hsdash_mobile/models/admin_overview.dart';
 import 'package:hsdash_mobile/models/task.dart' show Task;
 import 'package:hsdash_mobile/widgets/change_password_sheet.dart';
 import 'package:hsdash_mobile/widgets/change_username_sheet.dart';
+import 'package:hsdash_mobile/widgets/delete_account_sheet.dart';
 
 /// Admin dashboard home — premium cinematic visual layer only.
 class AdminHomeTab extends ConsumerWidget {
@@ -52,6 +53,7 @@ class AdminHomeTab extends ConsumerWidget {
                             },
                       onChangePassword: profile == null ? null : () => _openChangePassword(context, ref),
                       onChangeUsername: profile == null ? null : () => _openChangeUsername(context, ref),
+                      onDeleteAccount: profile == null ? null : () => openDeleteAccount(context, ref),
                       onLogout: () => ref.read(authControllerProvider.notifier).logout(),
                     ),
                     Padding(
@@ -128,6 +130,7 @@ class _HeroSection extends StatelessWidget {
     this.onSwitchProfile,
     this.onChangePassword,
     this.onChangeUsername,
+    this.onDeleteAccount,
     this.onLogout,
   });
 
@@ -136,6 +139,7 @@ class _HeroSection extends StatelessWidget {
   final VoidCallback? onSwitchProfile;
   final VoidCallback? onChangePassword;
   final VoidCallback? onChangeUsername;
+  final VoidCallback? onDeleteAccount;
   final VoidCallback? onLogout;
 
   @override
@@ -183,6 +187,7 @@ class _HeroSection extends StatelessWidget {
               onSwitchProfile: onSwitchProfile,
               onChangePassword: onChangePassword,
               onChangeUsername: onChangeUsername,
+                onDeleteAccount: onDeleteAccount,
               onLogout: onLogout,
             ),
           ),
@@ -228,6 +233,7 @@ class _EditorialHeader extends StatelessWidget {
     this.onSwitchProfile,
     this.onChangePassword,
     this.onChangeUsername,
+    this.onDeleteAccount,
     this.onLogout,
   });
 
@@ -236,6 +242,7 @@ class _EditorialHeader extends StatelessWidget {
   final VoidCallback? onSwitchProfile;
   final VoidCallback? onChangePassword;
   final VoidCallback? onChangeUsername;
+  final VoidCallback? onDeleteAccount;
   final VoidCallback? onLogout;
 
   String get _greeting {
@@ -277,6 +284,7 @@ class _EditorialHeader extends StatelessWidget {
                 onSwitchProfile: onSwitchProfile!,
                 onChangePassword: onChangePassword,
                 onChangeUsername: onChangeUsername,
+                onDeleteAccount: onDeleteAccount,
                 onLogout: onLogout!,
               ),
             const SizedBox(width: 8),

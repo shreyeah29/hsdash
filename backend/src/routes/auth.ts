@@ -169,6 +169,63 @@ authRouter.post("/change-password", requireAuth, async (req, res, next) => {
   }
 });
 
+const deleteAccountSchema = z.object({
+  currentPassword: z.string().min(1),
+});
+
+/**
+ * Self-service account deletion (App Store Review Guideline 5.1.1(v)).
+ * Removes the person's own data — name, username, email, password, notifications — and
+ * disables sign-in. Studio records they worked on (tasks, quotations, leads) are kept but
+ * no longer identify them, because deleting the row would cascade-delete studio data.
+ */
+authRouter.post("/delete-account", requireAuth, async (req, res, next) => {
+  try {
+    const body = deleteAccountSchema.parse(req.body);
+    const user = await prisma.user.findUnique({ where: { id: req.auth!.userId } });
+    if (!user || !user.isActive) throw new HttpError(401, "Invalid session", "UNAUTHENTICATED");
+
+    const passwordOk = await bcrypt.compare(body.currentPassword, user.password);
+    if (!passwordOk) {
+      throw new HttpError(400, "Password is incorrect", "INVALID_CURRENT_PASSWORD");
+    }
+
+    if (user.role === Role.ADMIN) {
+      const otherAdmins = await prisma.user.count({
+        where: { role: Role.ADMIN, isActive: true, id: { not: user.id } },
+      });
+      if (otherAdmins === 0) {
+        throw new HttpError(
+          400,
+          "You are the only admin. Make another team member an admin before deleting your account, or email hello@hswf.in.",
+          "LAST_ADMIN",
+        );
+      }
+    }
+
+    const unusablePassword = await bcrypt.hash(`deleted:${user.id}:${Date.now()}:${Math.random()}`, 12);
+    await prisma.$transaction([
+      prisma.userNotification.deleteMany({ where: { userId: user.id } }),
+      prisma.user.update({
+        where: { id: user.id },
+        data: {
+          name: "Deleted user",
+          username: `deleted-${user.id}`,
+          email: null,
+          designation: null,
+          password: unusablePassword,
+          isActive: false,
+        },
+      }),
+    ]);
+
+    clearSessionCookie(res);
+    return res.json({ ok: true });
+  } catch (e) {
+    return next(e);
+  }
+});
+
 authRouter.post("/change-username", requireAuth, async (req, res, next) => {
   try {
     const body = changeUsernameSchema.parse(req.body);

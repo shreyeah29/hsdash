@@ -31,14 +31,13 @@ export function requireAuth(req: Request, _res: Response, next: NextFunction) {
   void (async () => {
     try {
       const decoded = verifyAuthToken(token);
-      let username = decoded.username ?? "";
-      if (!username) {
-        const u = await prisma.user.findUnique({
-          where: { id: decoded.userId },
-          select: { username: true },
-        });
-        username = u?.username ?? "";
-      }
+      // Deleted or deactivated accounts lose access immediately, on every device.
+      const u = await prisma.user.findUnique({
+        where: { id: decoded.userId },
+        select: { username: true, isActive: true },
+      });
+      if (!u || !u.isActive) throw new Error("inactive");
+      const username = decoded.username || u.username;
       req.auth = {
         userId: decoded.userId,
         role: decoded.role,

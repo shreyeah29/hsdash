@@ -277,7 +277,7 @@ class _FooterNote extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             GestureDetector(
-              onTap: () => AppLegal.openPrivacyPolicy(),
+              onTap: () => AppLegal.openPrivacyPolicy(context),
               child: Text('Privacy', style: linkStyle),
             ),
             Text(
@@ -285,8 +285,16 @@ class _FooterNote extends StatelessWidget {
               style: TextStyle(fontSize: 12, color: Colors.white.withValues(alpha: 0.4)),
             ),
             GestureDetector(
-              onTap: () => AppLegal.openTermsOfUse(),
+              onTap: () => AppLegal.openTermsOfUse(context),
               child: Text('Terms', style: linkStyle),
+            ),
+            Text(
+              '  ·  ',
+              style: TextStyle(fontSize: 12, color: Colors.white.withValues(alpha: 0.4)),
+            ),
+            GestureDetector(
+              onTap: () => AppLegal.openSupport(context),
+              child: Text('Support', style: linkStyle),
             ),
           ],
         ),

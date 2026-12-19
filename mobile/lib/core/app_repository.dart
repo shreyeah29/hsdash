@@ -80,6 +80,14 @@ class AppRepository {
     });
   }
 
+  /// Permanently deletes the signed-in user's account, then clears the local session.
+  Future<void> deleteAccount({required String currentPassword}) async {
+    await _api.postJson('/auth/delete-account', body: {
+      'currentPassword': currentPassword,
+    });
+    await _tokenStorage.clear();
+  }
+
   Future<User> changeUsername({
     required String currentPassword,
     required String username,

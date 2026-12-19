@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:hsdash_mobile/config/app_legal.dart';
+import 'package:hsdash_mobile/widgets/delete_account_sheet.dart';
 import 'package:hsdash_mobile/features/auth/auth_controller.dart';
 import 'package:hsdash_mobile/features/editor/laxman/laxman_alerts_tab.dart';
 import 'package:hsdash_mobile/features/editor/laxman/laxman_tasks_tab.dart';
@@ -59,9 +60,13 @@ class _LaxmanEditorShellState extends ConsumerState<LaxmanEditorShell> {
                     ),
                     onSelected: (value) async {
                       if (value == 'privacy') {
-                        await AppLegal.openPrivacyPolicy();
+                        await AppLegal.openPrivacyPolicy(context);
                       } else if (value == 'terms') {
-                        await AppLegal.openTermsOfUse();
+                        await AppLegal.openTermsOfUse(context);
+                      } else if (value == 'support') {
+                        await AppLegal.openSupport(context);
+                      } else if (value == 'delete') {
+                        await openDeleteAccount(context, ref);
                       } else if (value == 'logout') {
                         ref.read(authControllerProvider.notifier).logout();
                       }
@@ -76,6 +81,16 @@ class _LaxmanEditorShellState extends ConsumerState<LaxmanEditorShell> {
                         value: 'terms',
                         height: 44,
                         child: Text('Terms of Use', style: LaxmanType.body('', size: 14)),
+                      ),
+                      PopupMenuItem<String>(
+                        value: 'support',
+                        height: 44,
+                        child: Text('Help & Support', style: LaxmanType.body('', size: 14)),
+                      ),
+                      PopupMenuItem<String>(
+                        value: 'delete',
+                        height: 44,
+                        child: Text('Delete account', style: LaxmanType.body('', size: 14).copyWith(color: Colors.red.shade700)),
                       ),
                       PopupMenuItem<String>(
                         value: 'logout',

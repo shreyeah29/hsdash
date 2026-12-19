@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import type { ReactNode } from "react";
 
 const contactEmail = "hello@hswf.in";
-const lastUpdated = "16 March 2026";
+const lastUpdated = "19 December 2026";
 
 export function PrivacyPolicyPage() {
   return (
@@ -66,6 +66,17 @@ export function PrivacyPolicyPage() {
         we delete them earlier at a client&apos;s or team member&apos;s request where applicable.
       </p>
 
+      <h2>Deleting your account</h2>
+      <p>
+        You can delete your HSWF account at any time from inside the mobile app: open the account
+        menu and choose &quot;Delete account&quot;. This permanently removes your name, username,
+        email, password, and notifications, and signs you out on every device. Studio work records
+        you contributed to (such as tasks and quotations) stay with the studio but are no longer
+        linked to you by name. This cannot be undone. You can also email{" "}
+        <a href={`mailto:${contactEmail}`}>{contactEmail}</a> to ask us to delete your account or
+        any other information.
+      </p>
+
       <h2>Security</h2>
       <p>
         We use industry-standard protections such as encrypted connections (HTTPS) and access
@@ -112,6 +123,7 @@ export function SupportPage() {
       <ul>
         <li>Login or password help for team accounts</li>
         <li>Access for a new team member</li>
+        <li>Deleting your account (also available in the app&apos;s account menu)</li>
         <li>Questions about the Careers / Join Us form</li>
         <li>App Store or TestFlight install issues</li>
       </ul>
@@ -179,6 +191,20 @@ export function TermsOfUsePage() {
       <p>
         The HSWF software, branding, and related materials belong to Harishankar Photography or its
         licensors. You receive a limited right to use the service — not ownership of the software.
+      </p>
+
+      <h2>Apple App Store terms</h2>
+      <p>
+        If you downloaded the app from the Apple App Store, your use is also subject to Apple&apos;s
+        Licensed Application End User License Agreement. These terms are between you and Harishankar
+        Photography, not Apple. Apple is not responsible for the app, its content, maintenance, or
+        support, or for any claims relating to it.
+      </p>
+
+      <h2>Termination</h2>
+      <p>
+        We may suspend or remove access for anyone who breaks these terms or leaves the studio team.
+        You may stop using the service and delete your account at any time.
       </p>
 
       <h2>Disclaimer</h2>

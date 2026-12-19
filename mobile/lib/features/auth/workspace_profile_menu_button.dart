@@ -12,6 +12,7 @@ class WorkspaceProfileMenuButton extends StatelessWidget {
     required this.onLogout,
     this.onChangePassword,
     this.onChangeUsername,
+    this.onDeleteAccount,
     this.size = 56,
     this.borderColor,
     this.menuSurfaceColor,
@@ -22,6 +23,7 @@ class WorkspaceProfileMenuButton extends StatelessWidget {
   final VoidCallback onLogout;
   final VoidCallback? onChangePassword;
   final VoidCallback? onChangeUsername;
+  final VoidCallback? onDeleteAccount;
   final double size;
   final Color? borderColor;
   final Color? menuSurfaceColor;
@@ -52,9 +54,13 @@ class WorkspaceProfileMenuButton extends StatelessWidget {
           case 'username':
             onChangeUsername?.call();
           case 'privacy':
-            await AppLegal.openPrivacyPolicy();
+            await AppLegal.openPrivacyPolicy(context);
           case 'terms':
-            await AppLegal.openTermsOfUse();
+            await AppLegal.openTermsOfUse(context);
+          case 'support':
+            await AppLegal.openSupport(context);
+          case 'delete':
+            onDeleteAccount?.call();
           case 'logout':
             onLogout();
         }
@@ -133,6 +139,20 @@ class WorkspaceProfileMenuButton extends StatelessWidget {
           ),
         ),
         PopupMenuItem<String>(
+          value: 'support',
+          height: 48,
+          child: Row(
+            children: [
+              Icon(Icons.help_outline_rounded, size: 20, color: darkMenu ? const Color(0xFF8B5CF6) : AppColors.violet),
+              const SizedBox(width: 12),
+              Text(
+                'Help & Support',
+                style: TextStyle(fontWeight: FontWeight.w600, fontSize: 14, color: labelColor),
+              ),
+            ],
+          ),
+        ),
+        PopupMenuItem<String>(
           value: 'logout',
           height: 48,
           child: Row(
@@ -141,6 +161,21 @@ class WorkspaceProfileMenuButton extends StatelessWidget {
               const SizedBox(width: 12),
               Text(
                 'Log out',
+                style: TextStyle(fontWeight: FontWeight.w600, fontSize: 14, color: labelColor),
+              ),
+            ],
+          ),
+        ),
+        if (onDeleteAccount != null)
+          PopupMenuItem<String>(
+          value: 'delete',
+          height: 48,
+          child: Row(
+            children: [
+              Icon(Icons.person_remove_outlined, size: 20, color: Colors.red.shade400),
+              const SizedBox(width: 12),
+              Text(
+                'Delete account',
                 style: TextStyle(fontWeight: FontWeight.w600, fontSize: 14, color: labelColor),
               ),
             ],
