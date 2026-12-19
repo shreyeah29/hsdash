@@ -50,10 +50,10 @@ wedding,photography,production,studio,calendar,deliverables,tasks,team,HSWF
 ## What’s New (1.0.2)
 
 ```
+• Privacy Policy, Terms of Use and Help & Support now open inside the app
+• Delete your account from the account menu
 • Branded launch screen
-• Support page for App Store listing
 • Careers Join Us link in the inbox
-• Privacy and Terms links in the app
 ```
 
 ## Age rating
@@ -70,22 +70,28 @@ Likely result: **4+**
 
 ## App Privacy (nutrition labels)
 
-HSWF does **not** track users for advertising.
+Must match `ios/Runner/PrivacyInfo.xcprivacy`. In App Store Connect → App Privacy:
 
-Data linked to the user (account / studio work), collected to operate the product:
+- **Do you or your third-party partners collect data from this app?** Yes
+- **Tracking:** No (no ads, no third-party analytics SDKs)
 
-- Contact Info — name, email, phone (account + career/lead forms)
-- User Content — shoot notes, task updates, portfolio links as entered by users
-- Identifiers — account user ID
-- Diagnostics — crash / server logs as needed for reliability
+Data types — for each: *Linked to the user* = Yes, *Used for tracking* = No, *Purpose* = **App Functionality** only:
 
-Data is used for **App Functionality** (and optionally **Analytics** only if you enable crash tools later).
+| Category | Data type | Why |
+|---|---|---|
+| Contact Info | Name | Team member's account name; client/couple names on shoots and leads |
+| Contact Info | Email Address | Optional account email; lead contact details |
+| Contact Info | Phone Number | Lead and client contact details |
+| User Content | Other User Content | Shoot notes, task updates, quotations, lead notes |
+| Identifiers | User ID | Account ID used to sign in and assign work |
 
-Do **not** claim tracking unless you add ads/analytics SDKs.
+Do not add Diagnostics, Location, Photos, Contacts or Usage Data — the app does not collect them.
 
 ## Review notes (App Review Information)
 
-Provide a **demo team login** Apple can use:
+Sign-in required: **Yes**. Provide a dedicated reviewer login — a separate ADMIN account, never the
+studio owner's account (reviewers may test Delete account on it). Type the password into App Store
+Connect yourself.
 
 ```
 Username: <reviewer account>
@@ -95,10 +101,24 @@ Password: <temporary password>
 Notes for reviewers:
 
 ```
-HSWF is a private studio operations app. Public Join Us is at https://hswf.app/join. Privacy: https://hswf.app/privacy. Support: https://hswf.app/support. Use the demo account above to sign in as Admin.
+HSWF is the wedding production workspace for Harishankar Photography's studio team (admins, coordinators and editors). Accounts are issued by a studio admin; there is no public sign-up and no in-app purchase.
+
+Please sign in with the demo admin account above to see the shoot calendar, deadlines, leads, quotations, team and careers inbox.
+
+Privacy Policy, Terms of Use and Help & Support: on the login screen (links at the bottom) and in the account menu (tap the profile picture at the top of Home).
+
+Account deletion: account menu → Delete account → enter the password → confirm. The account is deleted and signed out immediately.
+
+The app does not use the camera, microphone, photos, contacts or location, and contains no ads or tracking.
+
+Web: https://hswf.app · Privacy: https://hswf.app/privacy · Terms: https://hswf.app/terms · Support: https://hswf.app/support
 ```
 
 Contact email: hello@hswf.in
+
+If App Review says the app is only for one company's staff (Guideline 3.2), request **Unlisted App
+Distribution** (https://developer.apple.com/support/unlisted-app-distribution/) and resubmit; the app
+stays on the App Store but is only reachable by its direct link.
 
 ## Screenshots (you must capture these)
 
@@ -110,7 +130,7 @@ Required for iPhone (at least one size set):
 4. Team / Careers inbox
 5. Editor or coordinator work view (optional but strong)
 
-Use an iPhone 6.7" simulator/device for the primary set. iPad screenshots optional if you keep iPad support.
+Use a 6.9" iPhone (for example iPhone 17 Pro Max simulator, 1320 × 2868) for the required set. The app is iPhone-only from build 5, so iPad screenshots are not needed.
 
 ## Upload build
 
@@ -118,4 +138,7 @@ IPA path after local build:
 
 `mobile/build/ios/ipa/hsdash_mobile.ipa`
 
-Upload with **Transporter** or Xcode Organizer → Distribute App.
+Upload with **Transporter** or Xcode Organizer → Distribute App, or from the terminal:
+`xcodebuild -exportArchive -archivePath build/ios/archive/Runner.xcarchive -exportOptionsPlist <plist with destination=upload, method=app-store-connect> -allowProvisioningUpdates`
+
+Current upload: **1.0.2 (5)**.

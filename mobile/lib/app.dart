@@ -165,6 +165,7 @@ class HsDashApp extends ConsumerWidget {
     final auth = ref.watch(authControllerProvider);
 
     return MaterialApp.router(
+      debugShowCheckedModeBanner: false,
       title: AppBrand.name,
       theme: buildAppTheme(),
       scrollBehavior: const AppScrollBehavior(),
